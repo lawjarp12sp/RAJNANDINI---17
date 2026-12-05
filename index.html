@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajnandini @ 17 ♡</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #573d48;
+  background: #fff5f5;
+  text-align: center;
+}
+header {
+  padding: 16px;
+  background: #f5dce5;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 28px 20px 60px;
+}
+.tape {
+  display: inline-block;
+  background: #f3d3dc;
+  padding: 8px 22px;
+  transform: rotate(-3deg);
+  font-size: 13px;
+}
+h1 {
+  font-size: clamp(42px, 10vw, 65px);
+  margin: 25px 0 5px;
+  color: #a64e70;
+}
+h2 { color: #a64e70; }
+.subtitle {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.card {
+  background: #fffdf9;
+  border: 1px solid #efd9df;
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin: 28px 0;
+  box-shadow: 4px 5px 0 #f0dce2;
+}
+.photo {
+  height: 190px;
+  border: 2px dashed #d9a8b9;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #a87989;
+  background: #fff6f7;
+  margin: 18px 0;
+}
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 24px;
+  background: #a64e70;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+}
+button:hover { background: #813953; }
+.option {
+  display: block;
+  width: 100%;
+  background: #f6e4e9;
+  color: #704454;
+}
+#surprise, #quiz { display: none; }
+#result {
+  font-weight: bold;
+  color: #a64e70;
+  min-height: 25px;
+}
+footer {
+  font-size: 13px;
+  color: #9c7885;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>A LITTLE BIRTHDAY PROJECT ♡</header>
+
+<main>
+  <div class="tape">PROJECT CHIMNI</div>
+
+  <h1>Rajnandini</h1>
+  <p class="subtitle">A little corner of the internet,<br>
+  made just for you.</p>
+
+  <div class="card">
+    <p>✿ ✿ ✿</p>
+    <h2>THE BIG 17</h2>
+    <p>06 January 2027</p>
+    <div class="photo">
+      Your favourite photos go here ♡
+    </div>
+    <p>One girl. A million memories.<br>
+    And a whole lot of stories to tell.</p>
+    <button onclick="openSurprise()">Open your surprise ♡</button>
+  </div>
+
+  <section id="surprise" class="card">
+    <h2>Hey, Chimni! 💌</h2>
+    <p>
+      This little website is just for you.
+      A collection of memories, silly moments,
+      laughter and all the things that make you YOU.
+    </p>
+    <p>Because turning 17 deserves something special.</p>
+    <button onclick="openQuiz()">Let's play a little game →</button>
+  </section>
+
+  <section id="quiz" class="card">
+    <h2>The Chimni Quiz ✨</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="result"></p>
+    <button id="next" onclick="nextQuestion()" style="display:none">
+      Next question →
+    </button>
+  </section>
+
+  <footer>Made with love ♡ · CHIMNI @ 17</footer>
+</main>
+
+<script>
+function openSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+}
+
+const questions = [
+  {
+    q: "Who is the main character of this website?",
+    a: ["Rajnandini, obviously!", "The family pet", "Nobody knows"],
+    correct: 0
+  },
+  {
+    q: "What is the best thing about being Chimni?",
+    a: ["Being iconic", "Being everyone's favourite", "All of the above"],
+    correct: 2
+  },
+  {
+    q: "What's waiting for you at the end of this website?",
+    a: ["A maths test", "A little surprise", "Homework"],
+    correct: 1
+  }
+];
+
+let current = 0;
+
+function openQuiz() {
+  document.getElementById("quiz").style.display = "block";
+  current = 0;
+  showQuestion();
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("result").textContent = "";
+  document.getElementById("next").style.display = "none";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index);
+    answers.appendChild(button);
+  });
+}
+
+function checkAnswer(index) {
+  const correct = questions[current].correct;
+  document.getElementById("result").textContent =
+    index === correct ? "Correct! You know yourself 😂♡" :
+    "Hmm... nice try! 😂";
+
+  document.querySelectorAll(".option").forEach((button, i) => {
+    button.disabled = true;
+  });
+
+  document.getElementById("next").style.display = "inline-block";
+  document.getElementById("next").textContent =
+    current === questions.length - 1 ? "Finish ♡" : "Next question →";
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("question").textContent =
+      "You've completed the Chimni Quiz! 🎀";
+    document.getElementById("answers").innerHTML =
+      "<p>But the best part of this birthday story is still ahead...</p>";
+    document.getElementById("result").textContent = "Happy 17th, Rajnandini! ♡";
+    document.getElementById("next").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
